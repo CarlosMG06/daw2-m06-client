@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        const paraula = "ordinador";
+        let lletra = "O";
+        
+        function normalitzar(str) {
+            return str.toLowerCase().trim();
+        }
+        
+        function comprovarJugada(paraula, lletra) {
+             // Normalitzar
+            const lletraNorm = normalitzar(lletra);
+            const paraulaNorm = normalitzar(paraula);
+            
+            // Validar
+            if (!/^[\p{L}]$/u.test(lletraNorm)) {
+                return `"${lletra}" no és una lletra vàlida`;
+            }
+
+            // Cercar posicions
+            const posicions = [];
+            for (let i = 0; i < paraulaNorm.length; i++) {
+                if (lletraNorm === paraulaNorm.charAt(i)) {
+                    posicions.push(i);
+                }
+            }
+
+            // Retornar resultat
+            if (posicions.length === 0) {
+                return `"${lletra}" no s'ha trobat cap cop.`;
+            } else if (posicions.length === 1) {
+                return `"${lletra}" apareix 1 cop a la posició ${posicions[0]}.`;
+            } else {
+                return `"${lletra}" apareix ${posicions.length} cops a les posicions ${posicions.slice(0,-1).join(", ")} i ${posicions[posicions.length-1]}.`;
+            }
+        }   
+        
+        console.log(comprovarJugada(paraula,lletra));
+    </script>
+</head>
+<body>
+    <h1>Joc del penjat</h1>
+</body>
+</html>

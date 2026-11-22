@@ -1,0 +1,6 @@
+[
+  { "id": 1, "titol": "Projector de l'aula no s'encén", "descripcio": "Fa pampallugues el LED vermell.", "aula": "A12", "prioritat": "alta", "estat": "oberta", "creada": "2026-11-02T08:15:00+01:00" },
+  { "id": 2, "titol": "Falta el cable HDMI del docent", "descripcio": "", "aula": "B21", "prioritat": "mitjana", "estat": "en-curs", "creada": "2026-11-02T09:40:00+01:00" },
+  { "id": 3, "titol": "PC 14 no arrenca l'Ubuntu", "descripcio": "Es queda a la pantalla del GRUB.", "aula": "LAB1", "prioritat": "alta", "estat": "oberta", "creada": "2026-11-03T10:05:00+01:00" },
+  { "id": 4, "titol": "Teclat amb la tecla Ç trencada", "descripcio": "PC 7.", "aula": "A11", "prioritat": "baixa", "estat": "resolta", "creada": "2026-11-03T12:30:00+01:00" }
+]

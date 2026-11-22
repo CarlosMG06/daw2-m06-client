@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // function contarVocales(palabra)
+
+        // function mostrarPalabra(palabra,arrayAciertos)
+        const palabra1 = "caracol";
+        const aciertos1 = ["c", "o"];
+
+        function mostrarPalabra(palabra,arrAciertos) {
+            let result = "";
+            for (let i = 0; i < palabra.length; i++) {
+                if (arrAciertos.includes(palabra[i])) {
+                    result += palabra[i];
+                } else {
+                    result += "_";
+                }
+                if (i < palabra.length-1) result += " ";
+            }
+            return result;
+        }
+
+        const mostrarPalabra_Moderno = (palabra, arrAciertos) => 
+            [...palabra]
+                .map((letra => arrAciertos.includes(letra) ? letra : "_"))
+                .join(" ");
+        
+        console.log(mostrarPalabra(palabra1,aciertos1));
+        console.log(mostrarPalabra_Moderno(palabra1,aciertos1));
+
+        // function haGanado(palabra,arrAciertos)
+        // true si todas las letras de la palabra han sido acertadas
+        const palabra2 = "abundante";
+        const aciertos2 = ["a","b","d","e","n","t","u"];
+        const aciertos3 = ["b","n","a"];
+
+        function haGanado(palabra,arrAciertos) {
+            for (let i = 0; i < palabra.length; i++) {
+                if (!arrAciertos.includes(palabra[i])) return false;
+            }
+            return true;
+        }
+        function haGanadoAlt(palabra,arrAciertos) {
+            const mostrar = mostrarPalabra(palabra,arrAciertos);
+            return !mostrar.includes("_");
+        }
+        const haGanado_Moderno = (palabra, arrAciertos) =>
+            [...palabra].every((letra) => arrAciertos.includes(letra));
+        
+        console.log(haGanado(palabra2,aciertos2));
+        console.log(haGanado(palabra2,aciertos3));
+        console.log(haGanado_Moderno(palabra2,aciertos2));
+        console.log(haGanado_Moderno(palabra2,aciertos3));
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

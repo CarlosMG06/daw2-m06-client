@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // Versió 1: codi «solt» que escriu per consola
+        const paraula = "ordinador";
+        let entrada = "O";
+
+        // Comprovem que l'entrada sigui una única lletra de l'alfabet (A-Z, accents inclosos)
+        // Regex: ^ inici, \p{L} qualsevol lletra Unicode, $ final
+        const esLletraUnica = /^\p{L}$/u.test(entrada);
+
+        if (!esLletraUnica) {
+        console.log("Entrada no vàlida");
+        } else {
+        // Normalitzem per comparar sense distingir majúscules/minúscules
+        const lletra = entrada.toLowerCase();
+        const paraulaMin = paraula.toLowerCase();
+
+        // Recollim els índexs on apareix la lletra
+        const posicions = [];
+        for (let i = 0; i < paraulaMin.length; i++) {
+            if (paraulaMin[i] === lletra) posicions.push(i);
+        }
+
+        // Construïm el missatge segons si hi és o no
+        if (posicions.length === 0) {
+            console.log(`La lletra "${entrada}" NO és a la paraula.`);
+        } else {
+            console.log(
+            `La lletra "${entrada}" apareix ${posicions.length} vegada(es) a les posicions: ${posicions.join(", ")}`
+            );
+        }
+        }
+
+        // Versió 2: funció reutilitzable que RETORNA el missatge (sense console.log a dins)
+        function comprovarJugada(paraula, entrada) {
+        // Validació: ha de ser exactament una lletra
+        if (!/^\p{L}$/u.test(entrada)) return "Entrada no vàlida";
+
+        const lletra = entrada.toLowerCase();
+        const paraulaMin = paraula.toLowerCase();
+
+        // Busquem totes les posicions
+        const posicions = [];
+        for (let i = 0; i < paraulaMin.length; i++) {
+            if (paraulaMin[i] === lletra) posicions.push(i);
+        }
+
+        // Retornem el missatge corresponent
+        if (posicions.length === 0) {
+            return `La lletra "${entrada}" NO és a la paraula.`;
+        }
+        return `La lletra "${entrada}" apareix ${posicions.length} vegada(es) a les posicions: ${posicions.join(", ")}`;
+        }
+
+        // Exemples d'ús:
+        console.log(comprovarJugada("ordinador", "O")); // apareix 2 vegades a les posicions: 0, 7
+        console.log(comprovarJugada("ordinador", "z")); // NO és a la paraula
+        console.log(comprovarJugada("ordinador", "12")); // Entrada no vàlida
+    </script>
+</head>
+<body>
+    <h1>Joc del penjat</h1>
+</body>
+</html>

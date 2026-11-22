@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        const paraula = "ordinador";
+        let lletra = "o";
+
+        function isSingleLetter(str) {
+            if (typeof str !== "string") return false;
+            return str.length === 1 && /[a-z]/i.test(str);
+        }
+
+        function comprovaJugada() {
+            // Validació
+            if (!isSingleLetter(lletra)) {
+                console.log(`"${lletra}" no és una lletra vàlida`);
+                return;
+            } else {
+                console.log(`"${lletra}" és una lletra vàlida`);
+            }
+
+            let coincidencies = 0;
+            let posicions = [];
+            for (let i = 0; i < paraula.length; i++) {
+                const lletra_paraula = paraula.charAt(i);
+                if (lletra === lletra_paraula) {
+                    coincidencies++;
+                    posicions.push(i);
+                }
+            }
+
+            if (coincidencies === 0) {
+                console.log("No s'ha trobat cap cop");
+            } else if (coincidencies === 1) {
+                console.log("S'ha trobat 1 cop");
+                console.log(`a la posició ${posicions[0]}`);
+            } else {
+                console.log(`S'ha trobat ${coincidencies} cops`);
+                
+                let str_posicions = "a les posicions ";
+                for (let i = 0; i < posicions.length; i++) {
+                    str_posicions += posicions[i];
+                    if (i === posicions.length-2) { // Penúltima posició
+                        str_posicions += " i ";
+                    } else if (i < posicions.length-2) { // Abans de penúltima
+                        str_posicions += ", "; 
+                    }
+                }
+                console.log(str_posicions);
+            }
+        }
+        
+        comprovaJugada();
+    </script>
+</head>
+<body>
+    <h1>Joc del penjat</h1>
+</body>
+</html>

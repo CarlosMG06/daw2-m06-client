@@ -1,0 +1,26 @@
+div {
+    display: flex;
+    justify-content: space-evenly;
+    width: 270px;
+}
+p {
+    height: 1.2em;
+    border: 1px solid gray;
+    background-color: powderblue;
+    font-family: 'Courier New', Courier, monospace;
+}
+#operation { width: 150px;  }
+#result { width: 100px; }
+table {
+    background-color: lightslategray;
+    border: 2px solid black;
+}
+td {
+    width: 48px;
+    height: 48px;
+}
+button {
+    width: 100%;
+    font-size: 1.5em;
+    border: 2px solid black;
+}
