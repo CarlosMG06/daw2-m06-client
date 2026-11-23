@@ -97,7 +97,7 @@ function avancarTargeta(targeta) {
     const nouEstat = nextCol.dataset.estat;
     // ocultar botó si està a "Resoltes"
     if (nouEstat == "resolta") {
-        const button = targeta.closest("[data-accio='avancar']");
+        const button = targeta.querySelector("[data-accio='avancar']");
         button.hidden = true;
     }
     return nouEstat;

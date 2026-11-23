@@ -1,8 +1,8 @@
 import * as vista from "./vista.js";
 import * as model from "./model.js";
-import * as repo from "./repositori-local.js";
+import * as api from "./api.js";
 
-const incidencies = await repo.llistar();
+const incidencies = await api.llistar();
 
 vista.pintarTauler(incidencies);
 
@@ -19,10 +19,11 @@ tauler.addEventListener("click", async (e) => {
     const accio = button.dataset.accio;
     if (accio == "avancar") {
         const nouEstat = vista.avancarTargeta(targeta);
-        await repo.actualitzar(id, nouEstat);
+        const canvis = {estat: nouEstat};
+        await api.actualitzar(id, canvis);
     } else if (accio == "eliminar") {    
         vista.eliminarTargeta(targeta);
-        await repo.eliminar(id);
+        await api.eliminar(id);
     }
 });
 
@@ -35,7 +36,7 @@ formNova.addEventListener("submit", async (e) => {
 
     const errors = model.validarIncidencia(dades);
     if(Object.keys(errors).length === 0) {
-        await repo.crear(dades);
+        await api.crear(dades);
         vista.afegirTargeta(dades);
         formNova.reset();
         //vista.buidarFormulari(formNova);

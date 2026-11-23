@@ -3,7 +3,7 @@ import { ErrorApi, validarIncidencia } from "./model.js";
 
 const incidencies = structuredClone(INCIDENCIES);
 
-async function llistar(filtre = {prioritat, q}) {
+async function llistar(filtre) {
     if (!filtre) {
         return structuredClone(incidencies);
     } else {
